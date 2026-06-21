@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced To-Do App</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+            text-align:center;
+            padding:30px;
+        }
+
+        h1{
+            color:#333;
+        }
+
+        input{
+            width:250px;
+            padding:10px;
+            font-size:16px;
+        }
+
+        button{
+            padding:10px 15px;
+            margin:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        ul{
+            list-style:none;
+            padding:0;
+            max-width:500px;
+            margin:auto;
+        }
+
+        li{
+            background:white;
+            margin:10px 0;
+            padding:10px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            border-radius:8px;
+        }
+
+        .done{
+            text-decoration: line-through;
+            color:gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📝 Advanced To-Do List</h1>
+
+<input type="text" id="task" placeholder="Apna kaam likho">
+
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+
+function addTask(){
+
+    let text=document.getElementById("task").value;
+
+    if(text==""){
+        alert("Pehle task likho!");
+        return;
+    }
+
+    let li=document.createElement("li");
+
+    let span=document.createElement("span");
+    span.innerText=text;
+
+    let doneBtn=document.createElement("button");
+    doneBtn.innerText="✔ Done";
+
+    doneBtn.onclick=function(){
+        span.classList.toggle("done");
+    };
+
+    let deleteBtn=document.createElement("button");
+    deleteBtn.innerText="❌ Delete";
+
+    deleteBtn.onclick=function(){
+        li.remove();
+    };
+
+    li.appendChild(span);
+    li.appendChild(doneBtn);
+    li.appendChild(deleteBtn);
+
+    document.getElementById("list").appendChild(li);
+
+    document.getElementById("task").value="";
+}
+
+</script>
+
+</body>
+</html>
